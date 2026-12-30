@@ -4,13 +4,40 @@ const notes={4:'Без добавления сахара',6:'Берём уже �
 let page=0,ctx;
 const art=["assets/dish-01.webp","assets/dish-02.webp","assets/dish-03.webp","assets/dish-04.webp","assets/dish-05.webp","assets/dish-06.webp","assets/dish-07.webp","assets/dish-08.webp"];
 const yashaTips=["Сыр положи на гренку после того, как её перевернёте. Пусть расплавится сверху, как тёплое одеялко!","За пять минут кабачок опять пустил сок? Слегка отожми его ещё раз, пока не добавили яйца.","Как только в тесте исчезнет сухая мука, отложи венчик. Пара маленьких комочков мне ещё ни разу не мешала!","Раздели кефир поровну в два кувшина по 450 мл. Один понадобится до муки, другой после. Первый блин комом? Я тоже так начинал!","Разложи кукурузу в две миски. Одну половину оставь целой, чтобы в каждом фриттере прятались золотые зёрнышки!","Оставь у края нори полоску без риса, чтобы ролл склеился. А то я знаю, каково это — развернуться прямо на тарелке!","Расставь три стакана и наливай в каждый понемногу по кругу. Так всем достанется поровну, даже пенки!","Поставь рядом три миски. В одной будет мука, в другой масло с сахаром, в третьей кефир с лимоном. А для соуса отложи сахар и сок отдельно!"];
+const progressKey = 'stefania-projects:recipes:v1';
+try {
+  const saved = JSON.parse(localStorage.getItem(progressKey));
+  recipes.forEach(([, items], i) => {
+    const n = i + 1;
+    if (saved?.wins?.[n] === true) wins[n] = true;
+    items.forEach((_, j) => {
+      const key = n + '-' + j;
+      if (saved?.marks?.[key] === true) marks[key] = true;
+    });
+  });
+} catch {
+  // Keep the book usable when browser storage is unavailable.
+}
+function saveProgress() {
+  try {
+    localStorage.setItem(progressKey, JSON.stringify({ wins, marks }));
+  } catch {
+    if (!document.getElementById('save-warning')) {
+      const warning = document.createElement('p');
+      warning.id = 'save-warning';
+      warning.setAttribute('role', 'alert');
+      warning.textContent = 'Не удалось сохранить отметки. Они могут пропасть, если закрыть книгу.';
+      document.querySelector('main').before(warning);
+    }
+  }
+}
 function show(n){
 page=n;cover.hidden=n>=0;book.hidden=n<0;window.scrollTo(0,0);if(n<0)return;
 const count=Object.values(wins).filter(Boolean).length;
 if(!n){book.innerHTML='<aside><nav><button onclick="show(-1)">← Обложка</button>СТЕША ПОЛЯКОВА</nav><h1>И кушать!</h1><p>Привет! Меня зовут Стеша. Я записываю рецепты в блокнот. Выбирай, что хочется приготовить, зови кого-нибудь на кухню и начинай!</p><p>С плитой, духовкой, кипятком, ножом и блендером работаем вместе со взрослыми.</p><h3>Мои блюда · '+count+' из 8</h3>'+icons.map((x,j)=>wins[j+1]?x:'♡').join(' ')+(count===8?'<h2>Все восемь блюд готовы!</h2>':'')+'</aside><article id=menu>'+recipes.map(([title],j)=>(['Доброе утро!','','','','Домашнее кафе','','','А что на десерт?'][j]?'<h2>'+['Доброе утро!','','','','Домашнее кафе','','','А что на десерт?'][j]+'</h2>':'')+'<button onclick="show('+(j+1)+')">'+(j===3?'<img alt="" style="width:1.35em;height:1.23em;object-fit:contain;vertical-align:middle" src="assets/blin.png">':icons[j])+'　'+title+(wins[j+1]?' ★':'')+'</button>').join('')+'</article>';return}
 let [title,items,steps]=recipes[n-1],min=({2:5,4:15,8:60})[n];
 if(min&&!clocks[n])clocks[n]={left:min*60,end:0,total:min*60};
-book.innerHTML='<aside><nav><button onclick="show(0)">← Оглавление</button>'+n+' / 8</nav><div class=dish><img alt="" src="'+art[n-1]+'"><h1>'+title+'</h1></div><h2>Что понадобится</h2>'+items.map((v,i)=>(n===5&&i===5?'<h2>Для гуакамоле</h2>':n===8&&i===10?'<h2>Для соуса</h2>':'')+'<label><input type=checkbox '+(marks[n+'-'+i]?'checked':'')+' onchange="marks[page+\'-'+i+'\']=this.checked">'+v+'</label>').join('')+'<small>'+(notes[n]||'')+'</small></aside><article><h2>Готовим вместе</h2><details class=yasha><summary aria-label="Подсказка от блинчика Яши"><span>Нажми на меня!</span><i></i><span>Привет, я Яша!</span></summary><div><b>Яша</b> · '+yashaTips[n-1]+'</div></details><ol>'+steps.map((x,i)=>'<li>'+x+(i===({2:1,4:3,8:4})[n]?'<br><button id=timer onclick="startClock()">Старт</button> <button id=reset onclick="restart()">Сбросить</button>':'')+'</li>').join('')+'</ol><footer>'+(n===4?'Добавить начинку и кушать!':'Приятного аппетита!')+' <button id=done aria-pressed="'+!!wins[n]+'" onclick="wins[page]=!wins[page];this.setAttribute(\'aria-pressed\',!!wins[page]);this.textContent=wins[page]?\'★ Готово!\':\'Я приготовил!\'">'+(wins[n]?'★ Готово!':'Я приготовил!')+'</button></footer><footer><button onclick="show('+(n-1)+')">← Назад</button><button onclick="show('+(n%8)+')">'+(n===8?'К оглавлению':'Дальше →')+'</button></footer></article>';tick()}
+book.innerHTML='<aside><nav><button onclick="show(0)">← Оглавление</button>'+n+' / 8</nav><div class=dish><img alt="" src="'+art[n-1]+'"><h1>'+title+'</h1></div><h2>Что понадобится</h2>'+items.map((v,i)=>(n===5&&i===5?'<h2>Для гуакамоле</h2>':n===8&&i===10?'<h2>Для соуса</h2>':'')+'<label><input type=checkbox '+(marks[n+'-'+i]?'checked':'')+' onchange="marks[page+\'-'+i+'\']=this.checked;saveProgress()">'+v+'</label>').join('')+'<small>'+(notes[n]||'')+'</small></aside><article><h2>Готовим вместе</h2><details class=yasha><summary aria-label="Подсказка от блинчика Яши"><span>Нажми на меня!</span><i></i><span>Привет, я Яша!</span></summary><div><b>Яша</b> · '+yashaTips[n-1]+'</div></details><ol>'+steps.map((x,i)=>'<li>'+x+(i===({2:1,4:3,8:4})[n]?'<br><button id=timer onclick="startClock()">Старт</button> <button id=reset onclick="restart()">Сбросить</button>':'')+'</li>').join('')+'</ol><footer>'+(n===4?'Добавить начинку и кушать!':'Приятного аппетита!')+' <button id=done aria-pressed="'+!!wins[n]+'" onclick="wins[page]=!wins[page];saveProgress();this.setAttribute(\'aria-pressed\',!!wins[page]);this.textContent=wins[page]?\'★ Готово!\':\'Я приготовил!\'">'+(wins[n]?'★ Готово!':'Я приготовил!')+'</button></footer><footer><button onclick="show('+(n-1)+')">← Назад</button><button onclick="show('+(n%8)+')">'+(n===8?'К оглавлению':'Дальше →')+'</button></footer></article>';tick()}
 function startClock(){let c=clocks[page];if(!c.left)c.left=c.total;c.end=c.end?0:Date.now()+1000*c.left;tick();if(window.AudioContext){ctx??=new AudioContext();ctx.resume()}}
 function restart(){let c=clocks[page];c.left=c.total;c.end=0;tick()}
 function tick(){for(let c of Object.values(clocks))if(c.end){c.left=Math.max(0,Math.ceil((c.end-Date.now())/1000));if(!c.left){c.end=0;if(ctx){let o=ctx.createOscillator(),g=ctx.createGain();g.gain.value=.1;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.6)}}}
