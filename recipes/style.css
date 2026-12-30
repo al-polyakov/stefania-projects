@@ -1,0 +1,24 @@
+
+*{box-sizing:border-box}body{margin:0;color:#19234a;font:17px/1.38 'Trebuchet MS',Arial,sans-serif;background-color:#ffdb93;background-image:linear-gradient(90deg,#fff4 50%,transparent 50%),linear-gradient(#fff4 50%,transparent 50%);background-size:42px 42px}
+main{min-height:100svh;display:grid;place-content:center;padding:18px 0}button{cursor:pointer;border:2px solid #19234a;border-radius:30px;padding:10px 18px;font: bold 16px Arial;color:#19234a;background:#ffda4e;box-shadow:0 3px #19234a}button:active{transform:translateY(2px)}[hidden]{display:none!important}
+#cover{text-align:center}#cover img{height:auto;max-width:90vw;max-height:81svh;display:block;margin:0 auto 18px;box-shadow:-5px 0 #152247,0 6px #fff6d5,0 9px #19234a,0 14px 29px #67380b55;border-radius:10px}
+section{width:min(96vw,1140px);display:grid;grid-template-columns:47% 53%;border:5px solid #15264c;border-radius:18px;overflow:hidden;box-shadow:0 6px #fdf6df,0 10px #19234a,0 20px 34px #69310038;background:#fffcf0;animation:open .4s ease-out}@keyframes open{from{transform:perspective(1200px) rotateY(-15deg);opacity:.3}}
+aside{padding:6%;background:#d4f3ed}article{padding:5% 6%;background:linear-gradient(90deg,#e5d6bf,transparent 4%)}nav,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}nav{font:bold 12px Arial;letter-spacing:2px;color:#006960}nav button{background:transparent;box-shadow:none;border:none;font-size:14px;padding:8px 0}
+h1{font:900 clamp(32px,4vw,51px)/1.04 Georgia;margin:12px 0;letter-spacing:-1.8px;text-shadow:2px 2px #ffda4e}h2{font:bold 21px Georgia;color:#af2934;margin:16px 0 8px}#list{display:grid;grid-template-columns:1fr 1fr;gap:3px 9px}label{display:flex;align-items:center;font-size:15px;cursor:pointer;padding:4px 0}input{accent-color:#08786c;width:19px;height:19px;margin:0 8px 0 0;flex-shrink:0}label:has(:checked){text-decoration:line-through;color:#47706e}
+ol{list-style:none;counter-reset:num;padding:0}li{position:relative;padding-left:36px;margin:11px 0}li:before{counter-increment:num;content:counter(num);background:#a1e8dc;border-radius:50%;position:absolute;left:0;width:26px;text-align:center;font-weight:bold}#timer,#reset{margin:9px 0 3px;font-size:14px;padding:7px 13px}footer{border-top:2px dashed #ddbd8c;padding-top:17px;font:bold italic 19px Georgia}#done{background:#ffb7b7}#done[aria-pressed=true]{background:#87e8c8}
+@media(max-width:850px){section{display:flex;flex-direction:column;width:min(96vw,610px)}article{background:none}#list{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}label{font-size:16px}main{padding:10px 0 25px}}
+section{grid-template-columns:42% 58%}#list{grid-template-columns:1fr}label{font-size:17px;padding:9px 0;border-bottom:1px dashed #7ab5aa}h1{margin:24px 0}article{background:#fffbee}@media(max-width:850px){label{padding:5px 0}} #menu button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px dashed #b8a994;border-radius:0;box-shadow:none;padding:13px 4px}#menu button:hover{background:#ffedb8}small{display:block;line-height:1.5;margin:14px 0;color:#8a3224}#book footer{margin-top:20px}#book nav{letter-spacing:1px}#book aside{min-width:0}#book h1{font-size:clamp(31px,3.5vw,42px)}#book button{max-width:100%}#book label{font-size:16px}#book article{min-width:0}#book h2{margin-top:18px}#book h3{font:italic 22px Georgia}#book p{line-height:1.6}
+
+.dish{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.dish img{width:clamp(95px,11vw,128px);height:auto;border-radius:18%}
+#book .dish h1{margin:0;flex:1 1 145px;overflow-wrap:anywhere}
+.yasha{margin:10px 0 16px}
+.yasha summary{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;width:max-content;margin:auto;list-style:none;font:bold 15px Arial}
+.yasha summary::-webkit-details-marker{display:none}
+.yasha i{width:88px;height:88px;border:2px solid #19234a;border-radius:50%;background:center/cover url(assets/yasha.webp)}
+.yasha span{position:relative;background:#ffda4e;border:2px solid #19234a;border-radius:28px;padding:6px 14px}
+.yasha span:last-child{background:#b5efe2}
+.yasha span:after{content:"";position:absolute;left:47%;width:9px;height:9px;background:inherit;transform:rotate(45deg);bottom:-7px;border:solid #19234a;border-width:0 2px 2px 0}
+.yasha span:last-child:after{top:-7px;transform:rotate(225deg)}
+.yasha div{margin:14px auto;background:#d4f3ed;padding:13px 16px;border-radius:18px;max-width:420px;font-size:16px}
+.yasha[open] span:first-child{background:#ffbfaa}

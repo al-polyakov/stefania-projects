@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111d21"><meta name="description" content="Новогодняя тайна пяти гномов — интерактивная сказка Стеши Поляковой.">
+<title>Новогодняя тайна пяти гномов — Стеша Полякова</title><link rel="icon" href="assets/favicon.svg"><link rel="preload" href="assets/scene-01.webp" as="image"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+<button id="home" class="brand" aria-label="На обложку"><span class="brand-mark" aria-hidden="true">✳</span><span>Новогодняя тайна <span class="brand-extra">пяти гномов</span></span></button>
+<div class="sound-controls" aria-label="Звуковое сопровождение"><button class="sound-btn" id="music-toggle" aria-pressed="true"><span class="control-icon" aria-hidden="true">♫</span><span>Музыка</span><span class="toggle-state"></span></button><button class="sound-btn" id="voice-toggle" aria-pressed="true"><span class="control-icon" aria-hidden="true">◖))</span><span>Голос</span><span class="toggle-state"></span></button></div>
+</header>
+<main>
+<section id="cover" class="cover">
+<div class="cover-visual" aria-hidden="true"><img src="assets/scene-01.webp" alt=""><div class="cover-shade"></div><div class="snow" id="cover-snow"></div></div>
+<div class="cover-content"><div class="ornament" aria-hidden="true"><span></span>✦<span></span></div><h1>Новогодняя<br>тайна пяти<br><em>гномов</em></h1><p class="byline">Автор — Стеша Полякова</p>
+<p class="cover-intro">Стань тайным помощником гномов и помоги им сохранить свою тайну.</p>
+<div class="cover-actions"><button id="start" class="primary-btn">Начать приключение <span aria-hidden="true">✦</span></button></div><p class="cover-time">Игра-сказка на 3–5 минут</p></div>
+</section>
+<section id="reader" class="reader" hidden aria-label="Сказка">
+<div class="reader-shell">
+<div class="quest-progress"><div class="progress-rail" role="progressbar" aria-label="Путь по сказке" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"><div id="progress-fill"></div></div><span id="progress-label">1 из 10</span></div>
+<div class="scene-top"><h2 id="scene-title"></h2><div id="inventory" class="inventory" aria-label="Волшебные предметы"></div></div>
+<div id="stage" class="stage">
+<img id="scene-image" alt="" draggable="false"><div id="tree-shade" class="tree-shade" hidden></div><img id="before-image" alt="" draggable="false" hidden>
+<div id="ambient" class="ambient" aria-hidden="true"></div><div class="art-frame"></div><div id="snow" class="snow stage-snow" aria-hidden="true"></div>
+<div id="play-layer" class="play-layer"></div><div id="magic-particles" class="magic-particles" aria-hidden="true"></div><div id="flash" class="flash" aria-hidden="true"></div>
+<div id="success-banner" class="success-banner" role="status" hidden></div>
+</div>
+<div class="story-card"><div class="story-main"><p id="story-text"></p><div id="voice-status" class="voice-status" role="status" hidden></div></div><button id="replay" class="small-btn replay" title="Послушать эту сцену ещё раз"><span aria-hidden="true">↻</span><span>Послушать</span></button></div>
+<section id="task-panel" class="task-panel" aria-label="Задание" hidden><div class="task-top"><div><h3 id="task-title"></h3><p id="task-detail" role="status"></p></div><div id="task-status" class="task-status"></div></div><div id="spell-kit" class="spell-kit" hidden></div><div class="task-actions"><button id="hint" class="quiet-btn">Подсказка</button><button id="skip" class="quiet-btn">Пропустить</button></div></section>
+<nav class="navigation" aria-label="Путь по сказке"><button id="prev" class="nav-btn">Назад</button><button id="next" class="nav-btn nav-next">Дальше</button></nav>
+</div></section>
+<section id="ending" class="ending" hidden>
+<div class="cover-visual end-visual" aria-hidden="true"><img src="assets/scene-10.webp" alt=""><div class="cover-shade"></div><div id="end-snow" class="snow"></div></div>
+<div class="ending-content"><div class="ornament" aria-hidden="true"><span></span>✦<span></span></div><h2>Конец</h2><p>Ты помог гномам. Теперь их тайна в безопасности!</p><p class="byline">Сказку придумала и написала Стеша Полякова</p><button id="again" class="primary-btn">Сыграть ещё раз</button><button id="back-last" class="secondary-btn">Вернуться к финалу</button></div>
+</section></main>
+<audio id="music" loop preload="none" src="assets/winter-melody.mp3"></audio><script src="app.js" defer></script>
+</body></html>
